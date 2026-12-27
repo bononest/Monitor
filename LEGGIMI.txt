@@ -1,0 +1,10 @@
+1. Crea un repository PUBBLICO su github.com e carica tutti i file, compresa la cartella .github.
+2. Settings > Secrets and variables > Actions: aggiungi SEC_CONTACT (la tua email).
+   Facoltativo per le notifiche: installa l'app ntfy, iscriviti a un nome lungo e difficile da indovinare
+   e aggiungilo come secret NTFY_TOPIC.
+3. Settings > Pages: "Deploy from a branch", ramo main, cartella /docs.
+4. Actions > monitor > Run workflow.
+5. Apri il link di Pages con Chrome sul telefono > menu > Aggiungi a schermata Home.
+
+Limiti: solo società che depositano dati XBRL us-gaap alla SEC (non le italiane), non verifica
+se il titolo è su Trade Republic, non valuta il prezzo. Sono segnali da approfondire, non consigli.
