@@ -71,6 +71,14 @@ rows.sort(key=lambda x: (abs(x["score"]), x["revenue"]), reverse=True)
 rows = rows[:40]
 
 for row in rows:
+    cik = next(c for c, v in names.items() if v[0] == row["ticker"])
+    sub = get(f"https://data.sec.gov/submissions/CIK{cik:010d}.json")
+    if sub:
+        rec = json.loads(sub)["filings"]["recent"]
+        since = (dt.date.today() - dt.timedelta(days=450)).isoformat()
+        if any(f == "8-K" and "2.01" in i and d >= since
+               for f, i, d in zip(rec["form"], rec["items"], rec["filingDate"])):
+            row["bad"].append("ATTENZIONE: acquisizione o cessione recente, confronto forse falsato")
     query = urllib.parse.quote(f'"{row["name"]}" stock when:7d')
     feed = get(f"https://news.google.com/rss/search?q={query}&hl=en-US&gl=US&ceid=US:en")
     if feed:
