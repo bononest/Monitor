@@ -1,0 +1,32 @@
+<!doctype html><html lang="it"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="manifest" href="manifest.json"><title>Segnali di bilancio</title>
+<style>
+:root{color-scheme:light dark}body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:auto;padding:1rem}
+input{width:100%;box-sizing:border-box;font:inherit;padding:.6rem}
+article{border-left:6px solid #c0392b;padding:0 0 0 .8rem;margin:1.5rem 0}article.up{border-color:#1e8449}
+h2{font-size:1.1rem;margin:0}p{margin:.2rem 0}a{display:block;margin:.4rem 0}
+</style>
+<h1>Segnali di bilancio</h1><p id="info">Carico i dati…</p>
+<input id="q" placeholder="Cerca nome o sigla" aria-label="Cerca"><main id="list"></main>
+<script>
+const el=(t,s)=>{const e=document.createElement(t);e.textContent=s;return e};
+let rows=[];
+function draw(){
+  const f=q.value.toLowerCase();list.replaceChildren();
+  for(const r of rows.filter(r=>(r.ticker+" "+r.name).toLowerCase().includes(f))){
+    const a=el("article","");if(r.score>0)a.className="up";
+    a.append(el("h2",r.ticker+", "+r.name),
+      el("p","Ricavi "+(r.revenue/1e6).toFixed(0)+" milioni $ ("+r.growth+"%)"));
+    if(r.good.length)a.append(el("p","A favore: "+r.good.join(", ")));
+    if(r.bad.length)a.append(el("p","Rischi: "+r.bad.join(", ")));
+    for(const n of r.news){const l=el("a",n.title);if(/^https:/.test(n.url))l.href=n.url;a.append(l)}
+    list.append(a);
+  }
+}
+q.oninput=draw;
+fetch("data.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{
+  rows=d.rows;info.textContent=d.checked+" società controllate, trimestre "+d.quarter+
+  ", aggiornato il "+new Date(d.updated).toLocaleDateString("it-IT");draw();
+}).catch(()=>info.textContent="Ancora nessun dato: avvia il workflow su GitHub.");
+</script></html>
