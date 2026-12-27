@@ -18,6 +18,8 @@ jobs:
           SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
       - run: python prezzi.py
+        env:
+          SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
       - run: |
           git config user.name monitor
           git config user.email monitor@users.noreply.github.com
